@@ -4,7 +4,9 @@ import { VitePWA } from 'vite-plugin-pwa';
 // GitHub Pages serves this as a project site under /ai-experiment/, so base,
 // start_url, and scope below must all agree — a mismatch here is the classic
 // silent PWA breakage (assets 404 or the service worker refuses to register).
-const base = '/ai-experiment/';
+// PR preview builds override this via VITE_BASE to their own subpath
+// (e.g. /ai-experiment/pr-preview/pr-12/) so assets resolve correctly there too.
+const base = process.env.VITE_BASE ?? '/ai-experiment/';
 
 export default defineConfig({
   base,

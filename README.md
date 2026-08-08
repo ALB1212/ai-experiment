@@ -22,12 +22,25 @@ npm run preview     # serve the production build locally
 
 Pushes to `main` (or this project's working branch) run
 [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml): install,
-test, build, then publish to GitHub Pages.
+test, build, then publish to the `gh-pages` branch, which GitHub Pages
+serves.
 
 **One-time setup required before the first deploy will work:** in this
 repo's GitHub settings, go to **Settings → Pages** and set **Source** to
-**"GitHub Actions"**. This can't be done from a workflow or from code — it's
-a manual toggle in the GitHub UI, once, ever.
+**"Deploy from a branch"**, then pick the `gh-pages` branch (`/` root). This
+can't be done from a workflow or from code — it's a manual toggle in the
+GitHub UI, once, ever. The `gh-pages` branch is created automatically the
+first time the deploy workflow runs, so this step has to happen *after*
+that first run.
+
+## Preview deployments
+
+Every pull request gets its own live preview, built and deployed by
+[`.github/workflows/pr-preview.yml`](.github/workflows/pr-preview.yml):
+install, test, build (with the base path pointed at the PR's own
+subfolder), then publish to `gh-pages` under `pr-preview/pr-<number>/`.
+The workflow comments the preview URL on the PR and updates it on every
+new push; closing the PR removes the preview automatically.
 
 ## Installing on a phone
 
