@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#f4eefb" />
+    <title>Tic-Tac-Toe</title>
+    <script type="module" crossorigin src="/ai-experiment/assets/index-BbJK-lK2.js"></script>
+    <link rel="stylesheet" crossorigin href="/ai-experiment/assets/index-CWHsbLn6.css">
+  <link rel="manifest" href="/ai-experiment/manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="/ai-experiment/registerSW.js"></script></head>
+  <body>
+    <div class="screen">
+      <h1>Tic-Tac-Toe</h1>
+      <div class="status">
+        <span id="statusText" aria-live="polite"></span>
+        <span class="tally" id="tally"></span>
+      </div>
+      <div class="board" id="board" role="grid"></div>
+      <div class="controls">
+        <button class="btn" id="undoBtn">Undo</button>
+        <button class="btn primary" id="newGameBtn">New game</button>
+      </div>
+      <button class="reset-score" id="resetScoreBtn">Reset score</button>
+      <p class="ios-hint" id="iosHint" hidden>
+        On iPhone: tap Share, then "Add to Home Screen" to install.
+        <button id="iosHintDismiss" aria-label="Dismiss">&times;</button>
+      </p>
+    </div>
+  </body>
+</html>
